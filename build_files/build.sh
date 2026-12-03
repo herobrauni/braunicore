@@ -56,4 +56,3 @@ dnf5 clean all
 rm -rf /run/dnf /var/lib/dnf /var/cache/ldconfig
 find /var -mindepth 1 -maxdepth 1 \
     ! -name cache ! -name log ! -name run ! -name tmp -exec rm -rf {} +
-ostree container commit
