@@ -4,7 +4,7 @@ COPY build_files /
 COPY system_files /system_files
 
 # Renovate updates the stable tag's digest after pull-request CI passes.
-FROM ghcr.io/ublue-os/ucore-minimal:stable@sha256:75c38c61053842ab8e5e6c20049a2df95d2ba5d9eddee998e109dbebb50b1248
+FROM ghcr.io/ublue-os/ucore-minimal:stable@sha256:f5de2d17e501270723f306fc09412bf938d12542b08bf947af862f77ada09637
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache/libdnf5 \
