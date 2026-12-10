@@ -47,9 +47,7 @@ merging image changes.
 
 The current additions are Wget2's `wget` compatibility command, Incus (from
 the stock Fedora repository, which tracks the COPRs), and the user tooling:
-Fish, htop, btop, ripgrep, fd, tree, ncdu, uv, and chezmoi. Atuin is owned by
-Braunsible as a checksum-pinned upstream release binary and is deliberately
-not layered as an RPM; the image build fails if it ever is.
+Fish, htop, btop, ripgrep, fd, tree, ncdu, uv, and chezmoi.
 
 A weekly scheduled rebuild keeps the layered packages current between base
 digest updates; hosts receive the result through their normal
