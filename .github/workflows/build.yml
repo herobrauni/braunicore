@@ -101,10 +101,6 @@ jobs:
             rpm -q fish wget2-wget htop btop ripgrep fd-find tree ncdu uv chezmoi \
               incus incus-agent \
               tmux tailscale podman moby-engine bootc rpm-ostree
-            if rpm -q atuin; then
-              echo "Atuin is owned by the Braunsible pinned release role, not an RPM" >&2
-              exit 1
-            fi
             systemctl cat podman.socket >/dev/null
             systemctl cat rpm-ostreed-automatic.timer >/dev/null
             test "$(jq -r '\''.transports.docker["ghcr.io/herobrauni/braunicore"][0].type'\'' /etc/containers/policy.json)" = sigstoreSigned

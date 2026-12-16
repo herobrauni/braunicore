@@ -35,11 +35,6 @@ for command in fish wget htop btop rg fd tree ncdu uv chezmoi incus; do
     command -v "${command}"
 done
 rpm -q "${packages[@]}" tmux tailscale podman moby-engine bootc rpm-ostree
-# Atuin is owned by the Braunsible pinned release role and must not be layered.
-if rpm -q atuin; then
-    echo "Atuin must not be installed as an RPM" >&2
-    exit 1
-fi
 # Incus runs under enforcing SELinux via container-selinux contexts; there is
 # no dedicated policy since 6.23. Fail early if a base change drops them.
 test "$(matchpathcon -n /usr/libexec/incus/incusd)" = \

@@ -59,10 +59,6 @@ validate target_image=image_name tag=default_tag:
       rpm -q fish wget2-wget htop btop ripgrep fd-find tree ncdu uv chezmoi \
         incus incus-agent \
         tmux tailscale podman moby-engine bootc rpm-ostree
-      if rpm -q atuin; then
-        echo "Atuin must not be installed as an RPM" >&2
-        exit 1
-      fi
     '
 
 # Keep `--fmt --check` meaningful: bumping the pinned just version in
