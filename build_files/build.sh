@@ -40,6 +40,16 @@ if rpm -q atuin; then
     echo "Atuin must not be installed as an RPM" >&2
     exit 1
 fi
+# The QEMU guest-agent allowlist must load from /etc/qemu/qemu-ga.conf and
+# never expose code-execution, file-write, or credential RPCs.
+rpm -q qemu-guest-agent
+qemu_allow="$(qemu-ga --dump-conf | sed -n 's/^allow-rpcs=//p')"
+[[ ",${qemu_allow}," == *",guest-sync-delimited,"* ]]
+[[ ",${qemu_allow}," == *",guest-shutdown,"* ]]
+for rpc in guest-exec guest-exec-status guest-file-open guest-file-write \
+    guest-set-user-password guest-ssh-add-authorized-keys; do
+    [[ ",${qemu_allow}," != *",${rpc},"* ]]
+done
 # Incus runs under enforcing SELinux via container-selinux contexts; there is
 # no dedicated policy since 6.23. Fail early if a base change drops them.
 test "$(matchpathcon -n /usr/libexec/incus/incusd)" = \
