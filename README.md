@@ -123,6 +123,23 @@ cannot float, and the controlled update path is Renovate PR → native CI → si
 braunicore OS update. This also avoids an agent changing independently of the
 host image.
 
+## QEMU guest agent
+
+uCore ships the `qemu-guest-agent` service, which gives the hypervisor a root
+RPC channel into the guest. The image locks it down with an allowlist in
+[`system_files/etc/qemu/qemu-ga.conf`](system_files/etc/qemu/qemu-ga.conf):
+only the sync/handshake RPCs, read-only status/disk/CPU queries, and
+`guest-shutdown` (powerdown, reboot, halt) are permitted. `guest-exec`,
+`guest-file-*`, `guest-set-user-password`, `guest-ssh-*`, fsfreeze/suspend and
+all other RPCs are disabled by default. The build fails if
+`/etc/qemu/qemu-ga.conf` does not load or if a blocked list reappears in the
+effective configuration.
+
+The tradeoff is that provider monitoring relying on `guest-exec` (for example
+GreenCloud's `cat /proc/meminfo` poll) stops working. Hypervisor-side
+compromise is still outside the guest's trust boundary; this allowlist removes
+a convenient root-command path, not the hypervisor risk itself.
+
 ## Fish users
 
 The image guarantees `/usr/bin/fish` but does not create users or edit a
