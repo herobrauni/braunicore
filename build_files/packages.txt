@@ -12,3 +12,5 @@ uv
 chezmoi
 incus
 incus-agent
+sshguard
+sshguard-firewalld
