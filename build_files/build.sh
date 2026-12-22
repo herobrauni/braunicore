@@ -10,6 +10,9 @@ if (( ${#packages[@]} > 0 )); then
     dnf5 install -y "${packages[@]}"
 fi
 
+# SSHGuard blocks brute-force SSH attempts via firewalld ipsets/rich-rules.
+systemctl enable sshguard.service
+
 # Add only our exact repository scope to uCore's policy. Preserve every
 # upstream transport and trust scope verbatim.
 # The signing RPM stages the hardened policy; /usr/etc is the documented
@@ -50,6 +53,14 @@ for rpc in guest-exec guest-exec-status guest-file-open guest-file-write \
     guest-set-user-password guest-ssh-add-authorized-keys; do
     [[ ",${qemu_allow}," != *",${rpc},"* ]]
 done
+# SSHGuard must be enabled, use the firewalld backend, and read sshd.service
+# (Fedora 45 OpenSSH logs preauth failures as sshd-session, not -t sshd).
+rpm -q sshguard sshguard-firewalld
+command -v sshguard
+systemctl is-enabled --quiet sshguard.service
+test -x /usr/libexec/sshguard/sshg-fw-firewalld
+grep -q '^BACKEND="/usr/libexec/sshguard/sshg-fw-firewalld"' /etc/sshguard.conf
+grep -q '^LOGREADER=.*-u sshd.service' /etc/sshguard.conf
 # Incus runs under enforcing SELinux via container-selinux contexts; there is
 # no dedicated policy since 6.23. Fail early if a base change drops them.
 test "$(matchpathcon -n /usr/libexec/incus/incusd)" = \

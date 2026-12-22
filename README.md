@@ -140,6 +140,17 @@ GreenCloud's `cat /proc/meminfo` poll) stops working. Hypervisor-side
 compromise is still outside the guest's trust boundary; this allowlist removes
 a convenient root-command path, not the hypervisor risk itself.
 
+## SSHGuard
+
+The image layers `sshguard` + `sshguard-firewalld` and enables
+`sshguard.service`. `/etc/sshguard.conf` uses the firewalld backend (which
+creates `sshguard4`/`sshguard6` ipsets and drop rich-rules at runtime) and reads
+`sshd.service` from journald; Fedora 45 OpenSSH logs preauth failures under
+`sshd-session`, so the packaged default `-t sshd` filter would miss them.
+Defaults: 30-point threshold (~3 failed attempts), 120s initial block,
+1800s detection window; tailnet/loopback sources are whitelisted. The build
+asserts package, enablement, backend and log filter.
+
 ## Fish users
 
 The image guarantees `/usr/bin/fish` but does not create users or edit a
